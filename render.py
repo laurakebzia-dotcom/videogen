@@ -3,7 +3,7 @@
 import json, math, subprocess, shutil, requests
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-R=Path(__file__).parent; W,H,FPS=720,1280,24
+R=Path(__file__).parent; W,H,FPS=720,1280,24; BACKS={}
 
 def F(n,b=False):
  p='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if b else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -46,10 +46,14 @@ def glass(d,x,y,s=1,fade=1):
  d.rounded_rectangle((x-50*s,y+82*s,x+50*s,y+96*s),5,fill=(127,83,44,255),outline=INK,width=3)
 def frame(scene,t,local,dur):
  cols=[((29,42,67),(8,13,28)),((48,39,58),(13,17,33)),((24,50,67),(7,17,32)),((50,36,58),(13,15,31)),((34,39,68),(9,13,32)),((43,57,59),(13,24,33))]
- top,bot=cols[scene]; im=Image.new('RGB',(W,H)); p=im.load()
- for yy in range(H):
-  q=yy/(H-1); c=tuple(int(top[k]*(1-q)+bot[k]*q) for k in range(3))
-  for xx in range(W): p[xx,yy]=c
+ top,bot=cols[scene]
+ if scene not in BACKS:
+  base=Image.new('RGB',(W,H)); bd=ImageDraw.Draw(base)
+  for yy in range(H):
+   q=yy/(H-1); col=tuple(int(top[k]*(1-q)+bot[k]*q) for k in range(3))
+   bd.line((0,yy,W,yy),fill=col)
+  BACKS[scene]=base
+ im=BACKS[scene].copy()
  d=ImageDraw.Draw(im,'RGBA'); bob=math.sin(local*3)*5
  if scene in (0,1,5):
   d.rectangle((0,880,W,H),fill=(43,37,47,255))
