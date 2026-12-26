@@ -3,30 +3,14 @@
   "language": "id",
   "target_duration_seconds": 40,
   "narration": "",
+  "audio_source": "ElevenLabs multilingual v2",
+  "audio_url": "https://elevenlabsusercontent.com/database/workspace/3f46cf2c0628403da513f563e11df620/content_generation/WGnLVayWHQbbz44iXppq/kSlULiCnGwLiE4GfJlGy/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-multilingual-v2_Narasi%20bahasa%20I_2026-12-26T22%3A37%3A30.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-multilingual-v2_Narasi%2520bahasa%2520I_2026-12-26T22%253A37%253A30.mp3&Expires=1798416000&KeyName=assets-cdn-key-1&Signature=xAjZnVD6gOE9G6TrSsLtigIgUx4=",
   "scenes": [
-    {
-      "caption": "MALAM PENUH HUJAN",
-      "description": "A poor Indonesian boy stands inside a tiny leaking wooden house during a storm, cinematic emotional 2D storybook cartoon."
-    },
-    {
-      "caption": "OBAT UNTUK IBU",
-      "description": "An empty rice jar, unpaid medicine bill, and the boy looking worried beside his sick younger sister and exhausted mother."
-    },
-    {
-      "caption": "TOKO MISTERIUS",
-      "description": "A lonely narrow street at night, the boy notices a mysterious antique shop glowing warmly through the rain."
-    },
-    {
-      "caption": "TUKAR MASA DEPAN",
-      "description": "An enigmatic old shopkeeper presents a glowing hourglass and a mysterious contract to the frightened boy."
-    },
-    {
-      "caption": "MASA DEPAN YANG HILANG",
-      "description": "A magical vision of the boy as a successful adult fades away inside a glowing hourglass as he signs the contract."
-    },
-    {
-      "caption": "KELUARGA TERSELAMATKAN",
-      "description": "The boy returns home; his mother and little sister are safe, but the last grains of sand fall from the hourglass."
-    }
+    {"caption": "MALAM PENUH HUJAN", "description": "Arga stands in a poor home beside his sick mother during a storm."},
+    {"caption": "OBAT UNTUK IBU", "description": "An empty rice jar and medicine bill reveal the family's hardship."},
+    {"caption": "TOKO MISTERIUS", "description": "Arga discovers a mysterious antique shop glowing in the rain."},
+    {"caption": "TUKAR MASA DEPAN", "description": "An old shopkeeper offers Arga a glowing hourglass and contract."},
+    {"caption": "HARGA SEBUAH HARAPAN", "description": "Arga sees his adult future fade as he signs the contract."},
+    {"caption": "KELUARGA SELAMAT", "description": "His mother recovers and the family reunites as the hourglass empties."}
   ]
 }
