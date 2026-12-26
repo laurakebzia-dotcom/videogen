@@ -15,7 +15,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -29,15 +29,12 @@ jobs:
           sudo apt-get install -y ffmpeg
       - name: Install Python dependencies
         run: pip install -r requirements.txt
-      - name: Render 9:16 silent Short
-        env:
-          ELEVENLABS_API_KEY: ""
-          ELEVENLABS_VOICE_ID: ""
+      - name: Render animated 9:16 Short and mix ElevenLabs narration
         run: python render.py
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: bocah-menjual-masa-depan-mp4
-          path: output/short.mp4
+          name: bocah-menjual-masa-depan-9x16-mp4
+          path: output/bocah-menjual-masa-depan_9x16.mp4
           if-no-files-found: error
           retention-days: 7
