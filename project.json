@@ -1,0 +1,14 @@
+{
+  "title": "Rahasia di Balik Pintu",
+  "language": "id",
+  "target_duration_seconds": 45,
+  "narration": "Malam itu, Raka mendengar suara ketukan dari kamar yang sudah lama dikunci. Ia tinggal sendirian, jadi siapa yang ada di sana? Dengan tangan gemetar, ia mendekati pintu itu. Ketukan terdengar lagi, tiga kali. Raka memberanikan diri membuka kunci. Namun kamar itu kosong. Di atas meja, ada sebuah foto dirinya saat kecil. Di belakang foto tertulis satu kalimat: Jangan pernah membuka pintu itu lagi. Tiba-tiba, dari belakangnya, terdengar suara ibunya berbisik, Padahal kamu sudah membukanya.",
+  "scenes": [
+    {"caption": "MALAM YANG SUNYI", "description": "A lonely house at night, one dimly lit upstairs window."},
+    {"caption": "TIGA KETUKAN", "description": "A mysterious locked bedroom door in a dark hallway."},
+    {"caption": "SIAPA DI DALAM?", "description": "A frightened young man approaching the locked door."},
+    {"caption": "KAMAR ITU KOSONG", "description": "An empty dusty bedroom with a single old photograph on a table."},
+    {"caption": "FOTO MASA KECIL", "description": "A vintage childhood photograph lying on a wooden table."},
+    {"caption": "JANGAN BUKA LAGI", "description": "A shadowy figure behind a man in a dark hallway, suspenseful ending."}
+  ]
+}
