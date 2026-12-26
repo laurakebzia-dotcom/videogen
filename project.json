@@ -1,14 +1,32 @@
 {
-  "title": "Rahasia di Balik Pintu",
+  "title": "Bocah yang Menjual Masa Depannya",
   "language": "id",
-  "target_duration_seconds": 45,
-  "narration": "Malam itu, Raka mendengar suara ketukan dari kamar yang sudah lama dikunci. Ia tinggal sendirian, jadi siapa yang ada di sana? Dengan tangan gemetar, ia mendekati pintu itu. Ketukan terdengar lagi, tiga kali. Raka memberanikan diri membuka kunci. Namun kamar itu kosong. Di atas meja, ada sebuah foto dirinya saat kecil. Di belakang foto tertulis satu kalimat: Jangan pernah membuka pintu itu lagi. Tiba-tiba, dari belakangnya, terdengar suara ibunya berbisik, Padahal kamu sudah membukanya.",
+  "target_duration_seconds": 40,
+  "narration": "",
   "scenes": [
-    {"caption": "MALAM YANG SUNYI", "description": "A lonely house at night, one dimly lit upstairs window."},
-    {"caption": "TIGA KETUKAN", "description": "A mysterious locked bedroom door in a dark hallway."},
-    {"caption": "SIAPA DI DALAM?", "description": "A frightened young man approaching the locked door."},
-    {"caption": "KAMAR ITU KOSONG", "description": "An empty dusty bedroom with a single old photograph on a table."},
-    {"caption": "FOTO MASA KECIL", "description": "A vintage childhood photograph lying on a wooden table."},
-    {"caption": "JANGAN BUKA LAGI", "description": "A shadowy figure behind a man in a dark hallway, suspenseful ending."}
+    {
+      "caption": "MALAM PENUH HUJAN",
+      "description": "A poor Indonesian boy stands inside a tiny leaking wooden house during a storm, cinematic emotional 2D storybook cartoon."
+    },
+    {
+      "caption": "OBAT UNTUK IBU",
+      "description": "An empty rice jar, unpaid medicine bill, and the boy looking worried beside his sick younger sister and exhausted mother."
+    },
+    {
+      "caption": "TOKO MISTERIUS",
+      "description": "A lonely narrow street at night, the boy notices a mysterious antique shop glowing warmly through the rain."
+    },
+    {
+      "caption": "TUKAR MASA DEPAN",
+      "description": "An enigmatic old shopkeeper presents a glowing hourglass and a mysterious contract to the frightened boy."
+    },
+    {
+      "caption": "MASA DEPAN YANG HILANG",
+      "description": "A magical vision of the boy as a successful adult fades away inside a glowing hourglass as he signs the contract."
+    },
+    {
+      "caption": "KELUARGA TERSelAMATKAN",
+      "description": "The boy returns home; his mother and little sister are safe, but the last grains of sand fall from the hourglass."
+    }
   ]
 }
