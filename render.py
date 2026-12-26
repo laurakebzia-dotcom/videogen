@@ -98,8 +98,8 @@ def main() -> int:
     project = json.loads(project_path.read_text(encoding="utf-8"))
     narration = project.get("narration", "").strip()
     scenes = project.get("scenes", [])
-    if not narration or not scenes:
-        raise ValueError("project.json must contain narration and at least one scene")
+    if not scenes:
+        raise ValueError("project.json must contain at least one scene")
 
     for binary in ("ffmpeg", "ffprobe"):
         if not shutil.which(binary):
