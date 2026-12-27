@@ -1,6 +1,11 @@
 name: Render 5s Remotion Animation
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "remotion/**"
+      - ".github/workflows/remotion-5s.yml"
 permissions:
   contents: read
 jobs:
