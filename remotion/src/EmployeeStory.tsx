@@ -116,3 +116,5 @@ export const EmployeeClip: React.FC<ClipProps> = ({part}) => {
     <AbsoluteFill style={{background:'linear-gradient(180deg,rgba(4,10,18,.08),transparent 30%,rgba(4,10,18,.24))',opacity:fade,pointerEvents:'none'}}/>
   </AbsoluteFill>;
 };
+
+// Rendered as four silent 10-second segments at 60 fps.
