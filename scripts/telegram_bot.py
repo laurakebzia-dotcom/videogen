@@ -2,9 +2,9 @@
 """Scheduled Telegram command poller for the VideoGen GitHub repository."""
 import json, os, subprocess, urllib.error, urllib.parse, urllib.request, html
 
-API = "https://api.telegram.org/bot" + os.environ["TELEGRAM_BOT_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
-GH_TOKEN = os.environ["GITHUB_TOKEN"]
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()\nAPI = "https://api.telegram.org/bot" + BOT_TOKEN
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 REPOSITORY = os.environ["GITHUB_REPOSITORY"]
 VARIABLE = "TELEGRAM_UPDATE_OFFSET"
 
