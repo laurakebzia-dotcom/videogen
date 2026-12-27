@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
   copilot-requests: write
 
 concurrency:
@@ -45,19 +46,24 @@ jobs:
             --allow-tool=write \
             --deny-tool='shell(git push)' \
             --deny-tool='shell(rm)'
-      - name: Commit Copilot changes
+      - name: Publish Copilot changes as a pull request
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet && git diff --cached --quiet; then
-            echo "Copilot did not make file changes."
+            echo "pr_url=No changes were needed." >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          branch="copilot/telegram-${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Apply Copilot task from Telegram"
-          git push origin HEAD:main
+          git push origin "$branch"
+          pr_url="$(gh pr create --base main --head "$branch" --title "Copilot: Telegram coding task" --body "Automated changes proposed by GitHub Copilot from the authorized Telegram bot. Please review and test before merging.")"
+          echo "pr_url=$pr_url" >> "$GITHUB_OUTPUT"
       - name: Notify Telegram
         if: always()
         env:
@@ -65,6 +71,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           JOB_STATUS: ${{ job.status }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PR_URL: ${{ steps.publish.outputs.pr_url }}
         run: |
           if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
             python - <<'PY'
