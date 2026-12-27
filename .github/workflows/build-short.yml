@@ -38,23 +38,3 @@ jobs:
           path: output/bocah-menjual-masa-depan_9x16.mp4
           if-no-files-found: error
           retention-days: 7
-
-      - name: Notify Telegram
-        if: always()
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          JOB_STATUS: ${{ job.status }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
-            python - <<'PY'
-          import os, urllib.parse, urllib.request
-          payload=urllib.parse.urlencode({
-            "chat_id":os.environ["TELEGRAM_CHAT_ID"],
-            "text":("🎬 Build Short selesai. Status: "+os.environ["JOB_STATUS"]+"\n"+os.environ["RUN_URL"])
-          }).encode()
-          req=urllib.request.Request("https://api.telegram.org/bot"+os.environ["TELEGRAM_BOT_TOKEN"]+"/sendMessage",data=payload)
-          urllib.request.urlopen(req,timeout=20).read()
-          PY
-          fi
