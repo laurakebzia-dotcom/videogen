@@ -66,7 +66,7 @@ const StoryScene = ({part}:ClipProps) => {
   return <>
     <color attach="background" args={[part===3?'#111c2c':part===1?'#202333':'#253747']}/>
     <fog attach="fog" args={[part===3?'#172538':'#506273',10,24]}/>
-    <ambientLight intensity={part===3?.55:1.0}/>
+    <ambientLight intensity={part === 3 ? 0.55 : 1.0}/>
     <directionalLight position={[-4,8,6]} intensity={part===3?1.0:1.8} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048}/>
     <pointLight position={[0,4,2]} intensity={part===3?1.2:.6} color={part===3?'#5a8dcc':'#ffe1b0'}/>
     <Office night={part===0 || part===3} luxury={part===1}/>
