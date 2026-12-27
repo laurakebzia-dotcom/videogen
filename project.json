@@ -1,16 +1,51 @@
 {
-  "title": "Bocah yang Menjual Masa Depannya",
+  "title": "Gempa dan Tsunami Palu 2018",
   "language": "id",
   "target_duration_seconds": 40,
-  "narration": "",
-  "audio_source": "ElevenLabs multilingual v2",
-  "audio_url": "https://elevenlabsusercontent.com/database/workspace/3f46cf2c0628403da513f563e11df620/content_generation/WGnLVayWHQbbz44iXppq/kSlULiCnGwLiE4GfJlGy/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-multilingual-v2_Narasi%20bahasa%20I_2026-12-26T22%3A37%3A30.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-multilingual-v2_Narasi%2520bahasa%2520I_2026-12-26T22%253A37%253A30.mp3&Expires=1798416000&KeyName=assets-cdn-key-1&Signature=xAjZnVD6gOE9G6TrSsLtigIgUx4=",
+  "fps": 60,
+  "frame_count": 2400,
+  "audio": "none",
+  "style": "3D-cartoon-inspired educational illustration, respectful, non-graphic, vertical 9:16",
   "scenes": [
-    {"caption": "MALAM PENUH HUJAN", "description": "Arga stands in a poor home beside his sick mother during a storm."},
-    {"caption": "OBAT UNTUK IBU", "description": "An empty rice jar and medicine bill reveal the family's hardship."},
-    {"caption": "TOKO MISTERIUS", "description": "Arga discovers a mysterious antique shop glowing in the rain."},
-    {"caption": "TUKAR MASA DEPAN", "description": "An old shopkeeper offers Arga a glowing hourglass and contract."},
-    {"caption": "HARGA SEBUAH HARAPAN", "description": "Arga sees his adult future fade as he signs the contract."},
-    {"caption": "KELUARGA SELAMAT", "description": "His mother recovers and the family reunites as the hourglass empties."}
+    {
+      "time": "00-05s",
+      "caption": "Palu sebelum bencana",
+      "description": "Teluk Palu dan kota pesisir dalam suasana sore yang tenang."
+    },
+    {
+      "time": "05-10s",
+      "caption": "Gempa bumi",
+      "description": "Guncangan terasa, bangunan dan pepohonan bergoyang; warga menyadari gempa."
+    },
+    {
+      "time": "10-15s",
+      "caption": "Tanda alam",
+      "description": "Air laut surut tidak biasa; warga menjauh dari pantai."
+    },
+    {
+      "time": "15-20s",
+      "caption": "Gelombang tsunami",
+      "description": "Gelombang besar terlihat dari kejauhan menuju pesisir; tanpa visual korban."
+    },
+    {
+      "time": "20-25s",
+      "caption": "Evakuasi",
+      "description": "Warga bergerak bersama menuju tempat lebih tinggi."
+    },
+    {
+      "time": "25-30s",
+      "caption": "Dampak dan bantuan",
+      "description": "Pemandangan kerusakan pesisir secara luas, tim bantuan datang."
+    },
+    {
+      "time": "30-35s",
+      "caption": "Pertolongan",
+      "description": "Relawan membantu warga dengan air, selimut, dan pertolongan pertama."
+    },
+    {
+      "time": "35-40s",
+      "caption": "Pemulihan",
+      "description": "Warga saling membantu membangun kembali dan mengenang para korban."
+    }
   ]
 }
