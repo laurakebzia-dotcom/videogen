@@ -56,7 +56,7 @@ The Copilot workflow uses the Actions `GITHUB_TOKEN` with `copilot-requests: wri
 
 The Telegram poller runs every five minutes (scheduled workflows are not real-time). It stores its update cursor in the repository Actions variable `TELEGRAM_UPDATE_OFFSET`; its workflow therefore needs `actions: write`.
 
-Only messages from the configured chat ID are executed. Copilot changes are committed to `main` by a separate workflow step. Review AI-generated commits before relying on them in production.
+Only messages from the configured chat ID are executed. Copilot changes are pushed to a dedicated branch and opened as a pull request for review before merging. Review AI-generated commits before relying on them in production.
 
 ### Setup
 1. Create a bot with Telegram @BotFather.
