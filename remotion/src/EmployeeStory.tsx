@@ -108,7 +108,7 @@ const StoryScene = ({part}:ClipProps) => {
 };
 export const EmployeeClip: React.FC<ClipProps> = ({part}) => {
   const frame=useCurrentFrame();
-  const fade=interpolate(frame,[0,18,582,599],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.inOut(Easing.ease)});
+  const fade=interpolate(frame,[0,9,291,299],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.inOut(Easing.ease)});
   return <AbsoluteFill style={{background:'#172638'}}>
     <ThreeCanvas width={1080} height={1920} shadows gl={{antialias:true,alpha:false,powerPreference:'high-performance'}} camera={{position:[0,3,10.8],fov:34,near:.1,far:100}}>
       <StoryScene part={part}/>
@@ -117,4 +117,4 @@ export const EmployeeClip: React.FC<ClipProps> = ({part}) => {
   </AbsoluteFill>;
 };
 
-// Rendered as four silent 10-second segments at 60 fps.
+// Rendered as four silent 10-second segments at 30 fps.
