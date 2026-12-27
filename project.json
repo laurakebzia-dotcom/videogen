@@ -5,7 +5,7 @@
   "fps": 60,
   "frame_count": 2400,
   "audio": "none",
-  "style": "3D-cartoon-inspired educational illustration, respectful, non-graphic, vertical 9:16",
+  "style": "Stylized cinematic 3D CGI animation rendered in Blender, vertical 9:16, non-graphic educational reconstruction",
   "scenes": [
     {
       "time": "00-05s",
@@ -47,5 +47,8 @@
       "caption": "Pemulihan",
       "description": "Warga saling membantu membangun kembali dan mengenang para korban."
     }
-  ]
+  ],
+  "render_engine": "Blender Eevee",
+  "output_resolution": "1080x1920",
+  "narration_script": "Sore itu, Palu tampak tenang. Namun gempa kuat mengguncang kota. Tak lama, air laut surut secara tidak biasa. Gelombang tsunami kemudian menerjang kawasan pesisir. Warga berusaha menyelamatkan diri menuju tempat yang lebih tinggi. Setelah bencana, relawan dan tim penyelamat datang membantu. Palu perlahan bangkit, dan kisah ini menjadi pengingat pentingnya kesiapsiagaan bencana."
 }
