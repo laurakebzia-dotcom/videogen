@@ -8,8 +8,8 @@ bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=Fal
 for datablocks in (bpy.data.meshes,bpy.data.curves,bpy.data.materials,bpy.data.cameras,bpy.data.lights):
     pass
 scene=bpy.context.scene
-scene.render.engine='BLENDER_EEVEE_NEXT'
-scene.eevee.taa_render_samples=16
+scene.render.engine='BLENDER_EEVEE'
+try:\n    scene.eevee.taa_render_samples=16\nexcept Exception:\n    pass
 scene.render.resolution_x=540; scene.render.resolution_y=960; scene.render.resolution_percentage=100
 scene.render.fps=60; scene.frame_start=1; scene.frame_end=2400
 scene.render.image_settings.file_format='PNG'
