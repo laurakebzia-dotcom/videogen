@@ -1,6 +1,12 @@
 name: Render Employee vs Boss - 4x10s
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/karyawan-vs-bos-4x10s.yml"
+      - "remotion/src/EmployeeStory.tsx"
+      - "remotion/src/Root.tsx"
 permissions:
   contents: read
 jobs:
