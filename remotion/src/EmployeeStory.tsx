@@ -81,16 +81,16 @@ const StoryScene = ({part}:ClipProps) => {
     {part===1 && <>
       <Desk x={-1.3} z={.3}/>
       <Stickman x={-1.8} z={.4} tired/>
-      <Stickman x={1.65} z=-.35 boss/>
-      <Money x={2.7} z=-.2 amount={9}/>
+      <Stickman x={1.65} z={-.35} boss/>
+      <Money x={2.7} z={-.2} amount={9}/>
       <Box p={[2.6,1.5,-1.4]} s={[1.2,.9,.12]} c='#c6a15a'/>
       <Ball p={[2.7,2.15,-1.3]} s={[.35,.35,.35]} c='#d8b36a'/>
     </>}
     {part===2 && <>
       <Desk x={0} z={.2}/>
       <Stickman x={-.55} z={.4} tired/>
-      <Stickman x={2.0} z=-.55 boss/>
-      <Money x={2.5} z=-.1 amount={12}/>
+      <Stickman x={2.0} z={-.55} boss/>
+      <Money x={2.5} z={-.1} amount={12}/>
       <Box p={[-2,.55,.3]} s={[.6,1.1,.55]} c='#e2ddd2'/>
       <Box p={[-2.2,1.2,.25]} s={[.6,.08,.55]} c='#f3eee4'/>
       <Box p={[2.6,2.2,-1.5]} s={[1.5,1.2,.12]} c='#c39c51'/>
@@ -99,8 +99,8 @@ const StoryScene = ({part}:ClipProps) => {
       <Box p={[0,1.7,-2.6]} s={[5.5,4.2,.18]} c='#273b52'/>
       <Box p={[0,1.7,-2.45]} s={[3.8,3.1,.08]} c='#f0b95a'/>
       <Stickman x={-.65} z=.5 tired/>
-      <Stickman x={1.8} z=-1.0 boss/>
-      <Money x={2.6} z=-.6 amount={10}/>
+      <Stickman x={1.8} z={-1.0} boss/>
+      <Money x={2.6} z={-.6} amount={10}/>
       <Box p={[-.6,.1,.7]} s={[2.1,.12,.7]} c='#6b7480'/>
       {Array.from({length:24},(_,i)=><mesh key={i} position={[-4+(i%8)*1.1,3.8-Math.floor(i/8)*1.7,-1.8]} rotation={[0,0,-.18]}><boxGeometry args={[.025,.8,.025]}/>{mat('#8bb4db',.4)}</mesh>)}
     </>}
