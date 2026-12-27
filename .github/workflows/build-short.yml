@@ -1,39 +1,43 @@
-name: Render Palu 40s 60fps
-
+name: Blender 3D Palu Short
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "render.py"
+      - "blender_scene.py"
       - "project.json"
       - ".github/workflows/build-short.yml"
-
 permissions:
   contents: read
-
 jobs:
-  render:
+  render-3d:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install FFmpeg and dependencies
+      - name: Install Blender and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          pip install Pillow
-      - name: Render 2,400 frames, MP4 and ZIP
-        run: python render.py
-      - name: Upload MP4 and all 2,400 frames as ZIP
-        uses: actions/upload-artifact@v4
+          sudo apt-get install -y blender ffmpeg
+      - name: Render 3D scene in Blender
+        run: blender --background --factory-startup --python blender_scene.py
+      - name: Encode vertical Full HD MP4
+        run: |
+          ffmpeg -y -framerate 60 -i output/frame_%04d.png -vf "scale=1080:1920:flags=lanczos,format=yuv420p" -c:v libx264 -preset veryfast -crf 19 -r 60 -movflags +faststart output/palu-tsunami_3d_40s_60fps_1080x1920.mp4
+      - name: Package render and storyboard
+        run: |
+          python3 - <<'PY'
+          import json, zipfile, os
+          data=json.load(open('project.json'))
+          with zipfile.ZipFile('output/palu-tsunami_3d_storyboard.zip','w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+              z.write('project.json','project.json')
+              z.write('blender_scene.py','blender_scene.py')
+          PY
+      - uses: actions/upload-artifact@v4
         with:
-          name: palu-tsunami-40s-60fps
+          name: palu-tsunami-blender-3d-1080x1920
           path: |
-            output/palu-tsunami_40s_60fps_9x16.mp4
-            output/palu-tsunami_storyboard_2400_frames.zip
+            output/palu-tsunami_3d_40s_60fps_1080x1920.mp4
+            output/palu-tsunami_3d_storyboard.zip
           if-no-files-found: error
           retention-days: 14
