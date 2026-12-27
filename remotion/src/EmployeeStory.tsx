@@ -98,7 +98,7 @@ const StoryScene = ({part}:ClipProps) => {
     {part===3 && <>
       <Box p={[0,1.7,-2.6]} s={[5.5,4.2,.18]} c='#273b52'/>
       <Box p={[0,1.7,-2.45]} s={[3.8,3.1,.08]} c='#f0b95a'/>
-      <Stickman x={-.65} z=.5 tired/>
+      <Stickman x={-.65} z={.5} tired/>
       <Stickman x={1.8} z={-1.0} boss/>
       <Money x={2.6} z={-.6} amount={10}/>
       <Box p={[-.6,.1,.7]} s={[2.1,.12,.7]} c='#6b7480'/>
