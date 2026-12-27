@@ -9,7 +9,10 @@ for datablocks in (bpy.data.meshes,bpy.data.curves,bpy.data.materials,bpy.data.c
     pass
 scene=bpy.context.scene
 scene.render.engine='BLENDER_EEVEE'
-try:\n    scene.eevee.taa_render_samples=16\nexcept Exception:\n    pass
+try:
+    scene.eevee.taa_render_samples=16
+except Exception:
+    pass
 scene.render.resolution_x=540; scene.render.resolution_y=960; scene.render.resolution_percentage=100
 scene.render.fps=60; scene.frame_start=1; scene.frame_end=2400
 scene.render.image_settings.file_format='PNG'
