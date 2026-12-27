@@ -15,20 +15,28 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - name: Install Blender and FFmpeg
+      - name: Install Blender, graphics libraries and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg
+          sudo apt-get install -y blender ffmpeg xvfb libegl1 libgl1 libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6 libice6
       - name: Render 3D scene in Blender
-        run: blender --background --factory-startup --python blender_scene.py
+        env:
+          DISPLAY: ":99"
+        run: |
+          mkdir -p output
+          xvfb-run -a blender --background --factory-startup --python blender_scene.py
+      - name: Verify rendered frames
+        run: |
+          count=$(find output -maxdepth 1 -name 'frame_*.png' | wc -l)
+          echo "Rendered frames: $count"
+          test "$count" -eq 2400
       - name: Encode vertical Full HD MP4
         run: |
           ffmpeg -y -framerate 60 -i output/frame_%04d.png -vf "scale=1080:1920:flags=lanczos,format=yuv420p" -c:v libx264 -preset veryfast -crf 19 -r 60 -movflags +faststart output/palu-tsunami_3d_40s_60fps_1080x1920.mp4
       - name: Package render and storyboard
         run: |
           python3 - <<'PY'
-          import json, zipfile, os
-          data=json.load(open('project.json'))
+          import json, zipfile
           with zipfile.ZipFile('output/palu-tsunami_3d_storyboard.zip','w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
               z.write('project.json','project.json')
               z.write('blender_scene.py','blender_scene.py')
