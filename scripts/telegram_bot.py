@@ -2,7 +2,8 @@
 """Scheduled Telegram command poller for the VideoGen GitHub repository."""
 import json, os, subprocess, urllib.error, urllib.parse, urllib.request, html
 
-BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()\nAPI = "https://api.telegram.org/bot" + BOT_TOKEN
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+API = "https://api.telegram.org/bot" + BOT_TOKEN
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 REPOSITORY = os.environ["GITHUB_REPOSITORY"]
@@ -96,8 +97,9 @@ def handle(message):
 
 
 def main():
-    if not CHAT_ID:
-        raise SystemExit("TELEGRAM_CHAT_ID secret belum diisi.")
+    if not BOT_TOKEN or not CHAT_ID:
+        print("Telegram bot belum aktif: isi TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID pada GitHub Actions Secrets.")
+        return
     offset = get_offset()
     params = {"timeout": 0, "allowed_updates": json.dumps(["message"])}
     if offset is not None:
