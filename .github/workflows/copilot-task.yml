@@ -34,6 +34,7 @@ jobs:
       - name: Run Copilot on the requested task
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
           TASK: ${{ inputs.task }}
         run: |
           copilot -p "$TASK" -s --no-ask-user \
