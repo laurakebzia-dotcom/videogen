@@ -1,0 +1,78 @@
+name: Copilot Task
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Coding task requested from Telegram"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  copilot-requests: write
+
+concurrency:
+  group: copilot-task
+  cancel-in-progress: false
+
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install GitHub Copilot CLI
+        run: npm install -g @github/copilot
+      - name: Run Copilot on the requested task
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TASK: ${{ inputs.task }}
+        run: |
+          copilot -p "$TASK" -s --no-ask-user \
+            --allow-tool='shell(git:*)' \
+            --allow-tool='shell(python:*)' \
+            --allow-tool='shell(pip:*)' \
+            --allow-tool='shell(ffmpeg:*)' \
+            --allow-tool=write \
+            --deny-tool='shell(git push)' \
+            --deny-tool='shell(rm)'
+      - name: Commit Copilot changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "Copilot did not make file changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply Copilot task from Telegram"
+          git push origin HEAD:main
+      - name: Notify Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            python - <<'PY'
+          import os, urllib.parse, urllib.request
+          payload=urllib.parse.urlencode({
+            "chat_id":os.environ["TELEGRAM_CHAT_ID"],
+            "text":("🤖 Copilot task selesai. Status: "+os.environ["JOB_STATUS"]+"\n"+os.environ["RUN_URL"])
+          }).encode()
+          req=urllib.request.Request("https://api.telegram.org/bot"+os.environ["TELEGRAM_BOT_TOKEN"]+"/sendMessage",data=payload)
+          urllib.request.urlopen(req,timeout=20).read()
+          PY
+          fi
