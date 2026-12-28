@@ -1,0 +1,59 @@
+name: Blender Smoke Test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/blender-smoke-test.yml"
+permissions:
+  contents: read
+jobs:
+  blender-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+      - name: Confirm Blender installation
+        run: blender --version
+      - name: Render a single 3D test frame
+        run: |
+          mkdir -p output
+          cat > /tmp/smoke_test.py <<'PY'
+          import bpy, os
+          from mathutils import Vector
+          scene = bpy.context.scene
+          bpy.ops.object.select_all(action="SELECT")
+          bpy.ops.object.delete(use_global=False)
+          bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, location=(0, 0, 0))
+          sphere = bpy.context.object
+          sphere.name = "Blender 3D smoke test sphere"
+          mat = bpy.data.materials.new("Test blue material")
+          mat.diffuse_color = (0.08, 0.35, 0.8, 1)
+          sphere.data.materials.append(mat)
+          bpy.ops.object.camera_add(location=(4, -6, 4))
+          camera = bpy.context.object
+          camera.rotation_euler = (Vector((0, 0, 0)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+          scene.camera = camera
+          bpy.ops.object.light_add(type="AREA", location=(1, -4, 5))
+          bpy.context.object.data.energy = 800
+          scene.render.engine = "BLENDER_EEVEE"
+          scene.render.resolution_x = 640
+          scene.render.resolution_y = 640
+          scene.render.resolution_percentage = 100
+          scene.render.image_settings.file_format = "PNG"
+          scene.render.filepath = os.path.abspath("output/blender-smoke-test.png")
+          bpy.ops.render.render(write_still=True)
+          PY
+          blender --background --factory-startup --python /tmp/smoke_test.py
+          test -s output/blender-smoke-test.png
+          file output/blender-smoke-test.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-smoke-test-image
+          path: output/blender-smoke-test.png
+          if-no-files-found: error
+          retention-days: 7
