@@ -1,0 +1,43 @@
+name: Blender Stickman - Employee vs Boss (40s)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "blender_stickman_short.py"
+      - ".github/workflows/blender-stickman-short.yml"
+permissions:
+  contents: read
+jobs:
+  render-stickman-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6 libice6
+      - name: Verify Blender
+        run: blender --version
+      - name: Render 40-second 3D stickman animation
+        run: |
+          mkdir -p output/frames
+          blender --background --factory-startup --threads 2 --python blender_stickman_short.py
+          test -s output/frames/frame_0001.png
+          test -s output/frames/frame_1200.png
+      - name: Encode vertical MP4
+        run: |
+          ffmpeg -y -framerate 30 -i output/frames/frame_%04d.png \
+            -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
+            -movflags +faststart -an output/karyawan-vs-bos-stickman-40s.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/karyawan-vs-bos-stickman-40s.mp4
+          cp output/frames/frame_0001.png output/storyboard-frame-01.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karyawan-vs-bos-blender-stickman-40s
+          path: |
+            output/karyawan-vs-bos-stickman-40s.mp4
+            output/storyboard-frame-01.png
+          if-no-files-found: error
+          retention-days: 14
