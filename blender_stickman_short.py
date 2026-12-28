@@ -11,14 +11,16 @@ bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 scene=bpy.context.scene
 scene.render.engine='BLENDER_EEVEE'
-try: scene.eevee.taa_render_samples=16
+try: scene.eevee.taa_render_samples=8
 except Exception: pass
 scene.render.resolution_x=540
 scene.render.resolution_y=960
 scene.render.resolution_percentage=100
 scene.render.fps=30
-scene.frame_start=1
-scene.frame_end=1200
+scene.frame_start=int(os.environ.get("START_FRAME","1"))
+scene.frame_end=int(os.environ.get("END_FRAME","1200"))
+if scene.frame_start < 1 or scene.frame_end > 1200 or scene.frame_start > scene.frame_end:
+    raise ValueError("Invalid START_FRAME / END_FRAME range")
 scene.render.image_settings.file_format='PNG'
 scene.render.image_settings.color_mode='RGBA'
 scene.render.film_transparent=False
